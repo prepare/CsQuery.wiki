@@ -2,7 +2,7 @@
 
 12/1/2011
 
-This project is a complete HTML parser, browser DOM object model implementation, and CSS3 selection engine written in c#. You can manipulate am HTML representation in a way that should be familiar to many web developers, because it's exactly the same way you do it in Javascript.
+This project is a complete HTML parser, browser DOM object model implementation, and CSS3 selection engine written in c#. You can manipulate HTML in a way that should be familiar to many web developers, because it's exactly the same way you do it in Javascript.
 
 The DOM implementation is meant to mimic the browser DOM as much as possible, though of course practicalities of strong typing result in some differences. But it should feel very comfortable for anyone familiar with the web document object model and/or jQuery. The objects interact with each other in exactly the same way as the do in a browser.
 
