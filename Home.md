@@ -26,9 +26,9 @@ The DOM is completely indexed on tag names, class names, element IDs, and attrib
 
 **Performance**
 
-The HTML parser should perform very favorably compared to other implementations because it uses a single-pass, non-recursing algorithm. It is designed to be forgiving of mismatched tags. Though I have not done extensive performance testing, basic DOM creation is about 35% slower than HTML Agility Pack. *Bear in mind that CsQuery is indexing the entire DOM during this time!* 
+The HTML parser should perform very favorably compared to other implementations because it uses a single-pass, non-recursing algorithm. It is designed to be forgiving of mismatched tags. Though I have not done extensive performance testing, basic DOM creation is about 35% slower than HTML Agility Pack in a single test case: parsing the 5 megabyte HTML5 specification. This has over 100,000 HTML elements. *And bear in mind that CsQuery is indexing the entire DOM during this time!* This takes CsQuery about 2.1 seconds to completely load, and HAP about 1.6 seconds.
 
-But once you're done loading it, there is no comparison for selectors. HAP is not indexed - a simple selector can take as much time to complete as it did to load the whole DOM. You could perform a dozen complex CSS selectors with CsQuery in a few milliseconds.
+But once you're done loading it, there is no comparison for selectors. HAP is not indexed - a simple selector can take as much time to complete as it did to load the whole DOM. You could perform a dozen complex CSS selectors with CsQuery in a few milliseconds. In my example above, selection of "div span" resulting in over a thousand elements takes about 10 ms on my PC with CsQuery. Selecting just one tag with HAP takes several seconds. I am not sure how you'd do the equivalent child selector with HAP. I set up a loop to perform it within each of the 2300 or so elements initially selected, and gave up before it finished.
 
 Note: I am not criticizing HAP by any means - rather, as a well-regarded and widely-used HTML parsing tool, it's a good benchmark for this project.
 
