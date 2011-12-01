@@ -6,6 +6,10 @@ This project is a complete HTML parser, browser DOM object model implementation,
 
 The DOM implementation is meant to mimic the browser DOM as much as possible, though of course practicalities of strong typing result in some differences. But it should feel very comfortable for anyone familiar with the web document object model and/or jQuery. The objects interact with each other in exactly the same way as the do in a browser.
 
+**Live Like You're Always In A Browser**
+
+CsQuery also includes extensive support for dynamic/expando objects. The *CsQuery.Extend*, *CsQuery.ParseJSON* and *CsQuery.ToJSON* methods let you easily move between JSON markup (or data received from a web request), dynamic objects, and strongly typed objects. jQuery methods which accept objects as key/value pairs generally can accept any kind of C# object in its place - or even a JSON string - and handle it.
+
 **Implementation Status**
 
 At this time nearly all jQuery methods are complete. There are still a few holes with CSS selector coverage but about 90% of all CSS3 selectors are supported. The last couple will be updated (time permitting) in a day or two. CsQuery parses HTML into a DOM model and operates against that model using the same methods as jQuery.
