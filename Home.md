@@ -10,6 +10,14 @@ The DOM implementation is meant to mimic the browser DOM as much as possible, th
 
 CsQuery also includes extensive support for dynamic/expando objects. The *CsQuery.Extend*, *CsQuery.ParseJSON* and *CsQuery.ToJSON* methods let you easily move between JSON markup (or data received from a web request), dynamic objects, and strongly typed objects. jQuery methods which accept objects as key/value pairs generally can accept any kind of C# object in its place - or even a JSON string - and handle it.
 
+CsQuery implements jQuery's *Data* method to let you easily pass data back and forth between the client and server. It renders this as HTMl5 "data-*" attributes, which jQuery natively understands. You can use this for effortless passing of data. It's all JSON behind the scenes. You will probably never see it, though, except when you inspect the HTML output.
+
+**Produce Clean HTML**
+
+CsQuery will always produce nice HTML because it renders from its internal object model. Anything that was inconsistent, ugly, invalid, and so on, probably got parsed away. It will always figure out the right way to quote attributes (and can optionally be told to leave them unquoted if the data permits). It won't let you have duplicate class names. It can throw an error if you try to programatically add an invalid CSS style. (This is generally useful - what it does NOT do is complain if any bad styles are found when parsing HTML, though. Even that's possible - but probably risky. Either way you can disable it if you don't want to be told you're creating invalid CSS). 
+
+Of course if your HTML was horrendous to begin with, it may not parse it into what you had hoped for, but it tries to figure out the intent when there are things like missing tags as much as possible.
+
 **Implementation Status**
 
 At this time nearly all jQuery methods are complete. There are still a few holes with CSS selector coverage but about 90% of all CSS3 selectors are supported. The last couple will be updated (time permitting) in a day or two. CsQuery parses HTML into a DOM model and operates against that model using the same methods as jQuery.
