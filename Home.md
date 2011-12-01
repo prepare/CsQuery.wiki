@@ -28,7 +28,7 @@ The DOM is completely indexed on tag names, class names, element IDs, and attrib
 
 The HTML parser should perform very favorably compared to other implementations because it uses a single-pass, non-recursing algorithm. It is designed to be forgiving of mismatched tags. Though I have not done extensive performance testing, basic DOM creation is about 35% slower than HTML Agility Pack. *Bear in mind that CsQuery is indexing the entire DOM during this time!* 
 
-But once you're done loading it, there is no comparison for selectors. HAP is not indexed - a simple selector can take as much time to complete as it did to load the whole DOM. You could perform a dozen complex CSS selectors with CsQuery in a fraction of a second.
+But once you're done loading it, there is no comparison for selectors. HAP is not indexed - a simple selector can take as much time to complete as it did to load the whole DOM. You could perform a dozen complex CSS selectors with CsQuery in a few milliseconds.
 
 Note: I am not criticizing HAP by any means - rather, as a well-regarded and widely-used HTML parsing tool, it's a good benchmark for this project.
 
