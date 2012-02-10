@@ -20,19 +20,23 @@ Of course if your HTML was horrendous to begin with, it may not parse it into wh
 
 **Implementation Status**
 
-At this time nearly all jQuery methods are complete. There are still a few holes with CSS selector coverage but about 90% of all CSS3 selectors are supported. The last couple will be updated (time permitting) in a day or two. CsQuery parses HTML into a DOM model and operates against that model using the same methods as jQuery.
+At this time nearly all jQuery methods and CSS3 selectors have been implemented. The DOM is completely indexed on tag names, class names, element IDs, and attribute names. 
 
-The DOM is completely indexed on tag names, class names, element IDs, and attribute names. The index is subselect capable, meaning that complex selectors will still take advantage of the index for successive components. There should be few situations where any selector requires more than a few milliseconds to complete. Only open-text selectors, or something not based on one of the core element types, would require traversing more than a subset of elements initially selected to complete.
+Because C# is a strongly-typed language, and javascript is not, some decisions needed to me made about overload handling. In most cases it should make sense, but in a few cases new methods have been added to deal with a kind of overload that just isn't possible with C# (e.g. overloaded returns) without skipping types altogether.
+
+Parameters are generally overloaded, rather than untyped, so you still retain the benefits of working with C#.
 
 **Performance**
+
+The index is subselect capable, meaning that complex selectors will still take advantage of the index for successive components. There should be few situations where any selector requires more than a few milliseconds to complete. Only open-text selectors, or something not based on one of the core element types, would require traversing more than a subset of elements initially selected to complete.
 
 The HTML parser should perform very favorably compared to other implementations because it uses a single-pass, non-recursing algorithm. It is designed to be forgiving of mismatched tags. Though I have not done extensive performance testing, basic DOM creation is about 35% slower than HTML Agility Pack in a single test case: parsing the 5 megabyte HTML5 specification. This has over 100,000 HTML elements. *And bear in mind that CsQuery is indexing the entire DOM during this time!* This takes CsQuery about 2.1 seconds to completely load, and HAP about 1.6 seconds.
 
 But once you're done loading it, there is no comparison for selectors. HAP is not indexed - a simple selector can take as much time to complete as it did to load the whole DOM. You could perform a dozen complex CSS selectors with CsQuery in a few milliseconds. In my example above, selection of "div span" resulting in over a thousand elements takes about 10 ms on my PC with CsQuery. Selecting just "div" with HAP takes several seconds. I am not sure how you'd do the equivalent child selector "div span" with HAP. I set up a loop to perform a "span" select within each of the 2300 or so elements initially selected, and gave up before it finished.
 
-Note: I am not criticizing HAP by any means. Rather, as a well-regarded and widely-used HTML parsing tool, it's a good benchmark for this project. But I doubt HAP is fast enough for inline usage on a web server, whereas CsQuery was designed with that as its primary goal.
+Note: I am not criticizing HAP by any means. Rather, as a well-regarded and widely-used HTML parsing tool, it's a good benchmark for this project. 
 
-The DOM load time should not be a practical performance problem for real-world use. It's probably faster than, say, something like WebForms doing its thing, anyway. But if this were to be used in a high-load situation, there are a great many things that could be done to optimize without too much effort, such as caching the DOM in memory for page loads and cloning it, instead of reloading/parsing each time. (Cloning takes about 1/2 the time as loading and parsing).
+The DOM load time should not be a practical performance problem for real-world use. It's probably faster than, say, something like WebForms doing its thing, anyway. But if this were to be used in a high-load situation, there are some other things that could be done to further optimize without too much effort, such as caching the DOM in memory for page loads and cloning it, instead of reloading/parsing each time. (Cloning takes about half as much time as loading and parsing).
 
 **Stability**
 
