@@ -1,3 +1,2 @@
-**CsQuery - C# jQuery Port**
-
-Please see the readme for current documentation.
+**DomQuery**
+To make CsQuery(https://github.com/jamietre/CsQuery) works with our HtmlRenderer!
